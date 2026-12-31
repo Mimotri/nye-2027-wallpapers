@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 跨年电视壁纸选片画廊（共 20 款）</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-hover: #1e222c;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #f43f5e;
+    --accent-soft: rgba(244, 63, 94, 0.16);
+    --gold: #f59e0b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0 0 92px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 16px 0;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 10px 0;
+    background: rgba(15, 17, 21, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { background: var(--surface-hover); }
+  .tab.active {
+    background: var(--text);
+    color: #0f1115;
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.22); }
+  .card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 10px 28px rgba(244, 63, 94, 0.18);
+  }
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #08090c;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.28s ease;
+  }
+  .thumb-wrap:hover img { transform: scale(1.025); }
+  .num-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    backdrop-filter: blur(4px);
+  }
+  .cat-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.65);
+    color: #e5e7eb;
+    backdrop-filter: blur(4px);
+  }
+  .body {
+    padding: 13px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.1); }
+  .btn-pick.picked {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-dl { flex: 0 0 auto; padding: 7px 12px; color: var(--muted); }
+  .btn-dl:hover { color: var(--text); }
+
+  /* Floating bottom selection bar */
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(760px, calc(100% - 24px));
+    background: rgba(23, 26, 33, 0.94);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 40;
+  }
+  .dock-info {
+    font-size: 13px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dock-info span { color: var(--muted); }
+  .dock-btns { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-copy {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-copy:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-clear {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-img {
+    max-width: min(96vw, 1280px);
+    max-height: 78vh;
+    border-radius: 10px;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.7);
+  }
+  .lb-bar {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 14px;
+  }
+  .lb-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .lb-prev { left: 14px; }
+  .lb-next { right: 14px; }
+  .lb-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .dock { flex-direction: column; align-items: stretch; gap: 8px; }
+    .dock-btns { justify-content: flex-end; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>2027 跨年电视壁纸选片画廊</h1>
+      <p>共 20 款 16:9 无水印壁纸 · 点击图片全屏预览 · 勾选喜欢的编号后可一键复制发给我</p>
+    </header>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">全部 (20)</button>
+      <button class="tab" data-cat="classic">同款与暖金 (2)</button>
+      <button class="tab" data-cat="film">暗调胶片 (6)</button>
+      <button class="tab" data-cat="bright">明亮氛围 (6)</button>
+      <button class="tab" data-cat="vivid">暗夜绚彩 (6)</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="dock">
+    <div class="dock-info" id="dockInfo"><span>还没选图，点卡片上的「选这张」即可勾选</span></div>
+    <div class="dock-btns">
+      <button class="btn-clear" id="clearBtn" style="display:none">清空</button>
+      <button class="btn-copy" id="copyBtn" disabled>复制选片结果</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-bar">
+      <span id="lbTitle"></span>
+      <button class="btn btn-pick" id="lbPick" style="flex:0 0 auto;padding:6px 14px;"></button>
+      <a class="btn btn-dl" id="lbDl" download style="background:rgba(255,255,255,0.1);color:#fff;">下载原图</a>
+    </div>
+  </div>
+
+<script>
+const ITEMS = [
+  { id: '01', cat: 'classic', catName: '同款复刻', title: '同款高饱和彩色烟花 · Hello 2027', desc: '高还原小红书爆款彩色烟花 + 底部云雾 + 白色刷字，铺满电视最热闹。', img: 'images/01.jpg' },
+  { id: '02', cat: 'classic', catName: '暖金烛光', title: '暗夜暖金烟花 · Hello 2027', desc: '深蓝夜空 + 细腻香槟金烟花 + 干净手写白字，和烛光红酒最搭。', img: 'images/02.jpg' },
+
+  { id: '03', cat: 'film', catName: '暗调胶片', title: '35mm 胶片实拍彩烟 · Hello 2027', desc: '真实相机拍出的满屏烟花与烟雾颗粒感，热烈但不刺眼。', img: 'images/03.jpg' },
+  { id: '04', cat: 'film', catName: '暗调胶片', title: '海港倒影蓝调 · 2027 新年快乐', desc: '平静江面与城市微光倒影 + 对称烟花，居中清秀白字。', img: 'images/04.jpg' },
+  { id: '05', cat: 'film', catName: '暗调胶片', title: '微醺散景电影感 · Hello 2027', desc: '大光圈失焦暖金光斑 + 杂志感衬线体，克制慵懒。', img: 'images/05.jpg' },
+  { id: '06', cat: 'film', catName: '暗调胶片', title: '黑金垂柳星雨 · 2027 新年快乐', desc: '大面积纯黑留白 + 两侧垂落香槟金烟花雨，静奢极简。', img: 'images/06.jpg' },
+  { id: '07', cat: 'film', catName: '暗调胶片', title: '雪夜松林暖烟 · Hello 2027', desc: '深蓝雪夜飘雪 + 底部松林剪影 + 暖金粉烟花，冬日童话感。', img: 'images/07.jpg' },
+  { id: '08', cat: 'film', catName: '暗调胶片', title: '酒红金现代喜庆 · 2027 新年快乐', desc: '深酒红暗夜 + 绯红香槟金烟花 + 潇洒中文毛笔字，喜庆不土。', img: 'images/08.jpg' },
+
+  { id: '09', cat: 'bright', catName: '明亮氛围', title: '白昼彩虹烟雾烟花 · Hello 2027', desc: '晴朗蓝天白云 + 马卡龙彩虹烟雾爆开，明快通透、艺术感极强。', img: 'images/09.jpg' },
+  { id: '10', cat: 'bright', catName: '明亮氛围', title: '橘子海晚霞烟花 · 2027 新年快乐', desc: '粉橙紫黄昏云海 + 海面落日反光 + 漫天金烟，浪漫明亮。', img: 'images/10.jpg' },
+  { id: '11', cat: 'bright', catName: '明亮氛围', title: '奶油香槟光斑彩带 · Hello 2027', desc: '温柔香槟奶杏色 + 漂浮镭射彩带与星光散景，自带柔光氛围灯。', img: 'images/11.jpg' },
+  { id: '12', cat: 'bright', catName: '明亮氛围', title: '印象派厚涂彩烟油画 · Hello 2027', desc: '松石绿/柠檬黄/玫粉/珊瑚橙厚涂笔触，像把现代画展挂在客厅。', img: 'images/12.jpg' },
+  { id: '13', cat: 'bright', catName: '明亮氛围', title: '北欧粉蓝雪霞烟花 · 2027 新年快乐', desc: '棉花糖粉紫 + 冰蓝晴雪天空 + 覆雪松林与金色烟花，梦幻冬日。', img: 'images/13.jpg' },
+  { id: '14', cat: 'bright', catName: '明亮氛围', title: '亮珊瑚红金云霞 · 2027 新年快乐', desc: '明亮珊瑚橘红云霞 + 盛放香槟金烟花，红火热闹又清爽。', img: 'images/14.jpg' },
+
+  { id: '15', cat: 'vivid', catName: '暗夜绚彩', title: '电光霓虹彩烟 · Hello 2027', desc: '深黑夜空炸开玫粉、电光青、紫罗兰与暖金烟花，饱满通透。', img: 'images/15.jpg' },
+  { id: '16', cat: 'vivid', catName: '暗夜绚彩', title: '极光夜空烟花 · 2027 新年快乐', desc: '暗夜星空被翡翠绿与紫红极光划亮，两侧搭配暖粉金烟花。', img: 'images/16.jpg' },
+  { id: '17', cat: 'vivid', catName: '暗夜绚彩', title: '暗夜流体彩虹光轨 · Hello 2027', desc: '纯黑幕布上放射出宝蓝、玫红、青绿与金色丝绸光轨，现代摩登。', img: 'images/17.jpg' },
+  { id: '18', cat: 'vivid', catName: '暗夜绚彩', title: '港风霓虹海港彩烟 · 2027 新年快乐', desc: '青绿、绯红、霓虹粉烟花在暗黑海港绽放，水面映出迷离彩光。', img: 'images/18.jpg' },
+  { id: '19', cat: 'vivid', catName: '暗夜绚彩', title: '宝石流光满屏礼花 · Hello 2027', desc: '红宝石、祖母绿、钴蓝、紫晶与香槟金礼花铺满暗夜，高密度绚烂。', img: 'images/19.jpg' },
+  { id: '20', cat: 'vivid', catName: '暗夜绚彩', title: '午夜孔明灯彩烟 · 2027 新年快乐', desc: '深蓝午夜升起暖橘色孔明灯，背后绽放青蓝、玫红与金色烟花。', img: 'images/20.jpg' }
+];
+
+let currentCat = 'all';
+const picked = new Set(JSON.parse(localStorage.getItem('nye2027_picks') || '[]'));
+let lbList = ITEMS;
+let lbIndex = 0;
+
+function savePicks() {
+  localStorage.setItem('nye2027_picks', JSON.stringify([...picked]));
+}
+
+function getFiltered() {
+  return currentCat === 'all' ? ITEMS : ITEMS.filter(x => x.cat === currentCat);
+}
+
+function render() {
+  const list = getFiltered();
+  const grid = document.getElementById('grid');
+  grid.innerHTML = list.map((item, idx) => {
+    const isPicked = picked.has(item.id);
+    return `
+      <div class="card ${isPicked ? 'selected' : ''}" data-id="${item.id}">
+        <div class="thumb-wrap" onclick="openLightbox('${item.id}')">
+          <img src="${item.img}" alt="${item.title}" loading="lazy">
+          <span class="num-badge">#${item.id}</span>
+          <span class="cat-badge">${item.catName}</span>
+        </div>
+        <div class="body">
+          <h2 class="title">${item.title}</h2>
+          <p class="desc">${item.desc}</p>
+          <div class="actions">
+            <button class="btn btn-pick ${isPicked ? 'picked' : ''}" onclick="togglePick('${item.id}')">
+              ${isPicked ? '✓ 已选这张' : '+ 选这张'}
+            </button>
+            <a class="btn btn-dl" href="${item.img}" download="2027跨年壁纸_${item.id}.jpg">下载</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateDock();
+}
+
+function updateDock() {
+  const info = document.getElementById('dockInfo');
+  const copyBtn = document.getElementById('copyBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  if (picked.size === 0) {
+    info.innerHTML = '<span>还没选图，点卡片上的「+ 选这张」即可勾选</span>';
+    copyBtn.disabled = true;
+    clearBtn.style.display = 'none';
+  } else {
+    const arr = ITEMS.filter(x => picked.has(x.id));
+    info.textContent = `已选 ${arr.length} 张：` + arr.map(x => `#${x.id}`).join('、');
+    copyBtn.disabled = false;
+    clearBtn.style.display = 'inline-block';
+  }
+}
+
+function togglePick(id) {
+  if (picked.has(id)) picked.delete(id);
+  else picked.add(id);
+  savePicks();
+  render();
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    syncLightbox();
+  }
+}
+
+function openLightbox(id) {
+  lbList = getFiltered();
+  lbIndex = Math.max(0, lbList.findIndex(x => x.id === id));
+  document.getElementById('lightbox').classList.add('open');
+  syncLightbox();
+}
+
+function syncLightbox() {
+  const item = lbList[lbIndex];
+  document.getElementById('lbImg').src = item.img;
+  document.getElementById('lbTitle').textContent = `#${item.id} ${item.title}`;
+  const btn = document.getElementById('lbPick');
+  const isPicked = picked.has(item.id);
+  btn.textContent = isPicked ? '✓ 已选这张' : '+ 选这张';
+  btn.className = 'btn btn-pick' + (isPicked ? ' picked' : '');
+  btn.onclick = () => togglePick(item.id);
+  const dl = document.getElementById('lbDl');
+  dl.href = item.img;
+  dl.download = `2027跨年壁纸_${item.id}.jpg`;
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  render();
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  picked.clear();
+  savePicks();
+  render();
+});
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const arr = ITEMS.filter(x => picked.has(x.id));
+  const text = '我选的 2027 跨年电视壁纸：\n' + arr.map(x => `- #${x.id} ${x.title}（${x.catName}）`).join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('copyBtn');
+    const old = btn.textContent;
+    btn.textContent = '已复制，去粘贴吧 ✓';
+    setTimeout(() => btn.textContent = old, 1800);
+  } catch {
+    prompt('复制下面文字发给我：', text);
+  }
+});
+
+document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.remove('open');
+document.getElementById('lbPrev').onclick = () => { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; syncLightbox(); };
+document.getElementById('lbNext').onclick = () => { lbIndex = (lbIndex + 1) % lbList.length; syncLightbox(); };
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+});
+
+render();
+</script>
+</body>
+</html>
