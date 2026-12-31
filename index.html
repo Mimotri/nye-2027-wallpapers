@@ -385,7 +385,7 @@ function render() {
     return `
       <div class="card ${isPicked ? 'selected' : ''}" data-id="${item.id}">
         <div class="thumb-wrap" onclick="openLightbox('${item.id}')">
-          <img src="${item.img}" alt="${item.title}" loading="lazy">
+          <img src="thumbs/${item.id}.webp" alt="${item.title}" loading="lazy">
           <span class="num-badge">#${item.id}</span>
           <span class="cat-badge">${item.catName}</span>
         </div>
